@@ -111,10 +111,12 @@
   document.querySelectorAll('[data-contact]').forEach(link => {
     link.addEventListener('click', () => {
       if (!accepted || !loaded) return;
-      // Somente a posição do botão: sem mensagem, telefone ou dados clínicos.
+      // Mantém o evento histórico de entrada no atendimento; não mede envio.
+      // Somente posição e destino: sem mensagem, telefone ou dados clínicos.
       window.gtag('event', 'whatsapp_click', {
         contact_method: 'whatsapp',
         button_location: link.dataset.contact,
+        contact_destination: link.dataset.contactChannel === 'whatsapp' ? 'whatsapp' : 'typebot',
         transport_type: 'beacon',
       });
     });

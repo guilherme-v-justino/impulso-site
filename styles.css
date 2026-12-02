@@ -45,3 +45,5 @@
 .youtube-notes p,.youtube-notes a{font-size:11px;line-height:1.6}.youtube-notes a{text-decoration:underline;white-space:nowrap}
 @media(max-width:900px){.story-video{gap:30px}.story-copy h3{font-size:31px}.youtube-notes{flex-direction:column;gap:5px}}
 @media(max-width:760px){.story-video{grid-template-columns:1fr;margin-top:42px;padding-top:35px;gap:25px}.story-copy h3{font-size:33px}.story-copy>p:not(.eyebrow){max-width:100%}.youtube-notes{flex-direction:row;flex-wrap:wrap}}
+
+.contact-route-note{font-size:14px;line-height:1.5;color:var(--muted);max-width:390px;margin-top:14px}

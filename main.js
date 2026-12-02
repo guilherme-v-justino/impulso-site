@@ -2,6 +2,7 @@
 
 // Conteúdo público centralizado. A medição opcional está em analytics.js.
 const clinic = Object.freeze({
+  atendimento: 'https://typebot.co/atendimento-impulso-6tcxtb9',
   whatsapp: '5541992384832',
   message: 'Olá! Gostaria de atendimento para o meu pet.',
   maps: 'https://maps.google.com/maps?cid=17864281857129173782',
@@ -9,9 +10,11 @@ const clinic = Object.freeze({
 });
 
 document.querySelectorAll('[data-contact]').forEach(link => {
-  link.href = `https://wa.me/${clinic.whatsapp}?text=${encodeURIComponent(clinic.message)}`;
-  // data-contact identifica a posição do botão na medição opcional.
-
+  // A ficha e a alternativa de contato direto preservam o caminho do WhatsApp.
+  link.href = link.dataset.contactChannel === 'whatsapp'
+    ? `https://wa.me/${clinic.whatsapp}?text=${encodeURIComponent(clinic.message)}`
+    : clinic.atendimento;
+  // data-contact mantém a posição do botão no evento histórico whatsapp_click.
 });
 document.querySelectorAll('[data-maps]').forEach(link => { link.href = clinic.maps; });
 
